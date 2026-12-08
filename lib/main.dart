@@ -7,6 +7,7 @@ import 'package:caldensmart/devices/heladera.dart';
 import 'package:caldensmart/devices/modulo.dart';
 import 'package:caldensmart/devices/rele1i1o.dart';
 import 'package:caldensmart/devices/riego.dart';
+import 'package:caldensmart/devices/riego027136.dart';
 import 'package:caldensmart/devices/termometro.dart';
 import 'package:caldensmart/devices/termotanques.dart';
 import 'package:caldensmart/escenas/escenas.dart';
@@ -474,6 +475,7 @@ class MyAppState extends State<MyApp> {
         '/termometro': (context) => const TermometroPage(),
         '/riego': (context) => const RiegoPage(),
         '/termotanque': (context) => const TermotanquePage(),
+        '/riego027136': (context) => const Riego027136Page(),
         '/widget_config_selection': (context) => const SelectDeviceScreen(),
       },
     );

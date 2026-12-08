@@ -2658,6 +2658,7 @@ class ManagerScreenState extends State<ManagerScreen> {
               const SizedBox(height: 30),
               if (!tenant &&
                   pc != '027131_IOT' &&
+                  pc != '027136_IOT' && // riego: sin acceso rápido (necesita secuencia de bomba)
                   pc != '024011_IOT' &&
                   pc != '015773_IOT' &&
                   pc != '023430_IOT' &&

@@ -12,6 +12,7 @@ import 'package:mqtt_client/mqtt_server_client.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' as riverpod;
 import 'package:caldensmart/logger.dart';
 import 'package:caldensmart/escenas/models/evento_estado.dart';
+import 'package:caldensmart/devices/riego027136.dart';
 
 MqttServerClient? mqttAWSFlutterClient;
 StreamSubscription<List<MqttReceivedMessage<MqttMessage>>>? _mqttSubscription;
@@ -129,7 +130,10 @@ void reconnectMqtt() async {
 //*-Conexión y desconexión IoT Core-*\\
 
 //*-Envíar mensaje a los topics-*\\
-Future<void> sendMessagemqtt(String topic, String message) async {
+/// [retain] queda en true por defecto (comportamiento de siempre). El 027136
+/// lo manda en false para que un comando no se reaplique al reconectarse.
+Future<void> sendMessagemqtt(String topic, String message,
+    {bool retain = true}) async {
   printLog.i('Voy a mandar $message al topic $topic');
 
   // Si no está conectado, esperar reconexión o dispararla
@@ -162,7 +166,7 @@ Future<void> sendMessagemqtt(String topic, String message) async {
   try {
     mqttAWSFlutterClient!.publishMessage(
         topic, MqttQos.atLeastOnce, builder.payload!,
-        retain: true);
+        retain: retain);
     printLog.i('Mensaje enviado');
   } catch (e, s) {
     printLog.e('Error sending message $e $s');
@@ -319,6 +323,10 @@ void listenToTopics() {
       // 🔧 MANEJO DE MENSAJES DE DISPOSITIVOS
       String keyName = "$pc/$sn";
       printLog.i('Keyname: $keyName');
+
+      // 027136: w_status llega como valor del firmware (número); se pasa a
+      // bool funcional para que el resto de la app lo lea como los demás.
+      if (pc == kR136ProductCode) r136NormalizeTelemetry(messageMap);
 
       bool specialDevice = (messageMap.keys.contains('index') &&
           !messageMap.keys.contains('cstate'));

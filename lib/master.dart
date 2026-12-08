@@ -4510,6 +4510,7 @@ class BluetoothManager {
   late BluetoothCharacteristic workUuid;
   late BluetoothCharacteristic lightUuid;
   late BluetoothCharacteristic ioUuid;
+  late BluetoothCharacteristic routineUuid; // 027136_IOT
 
   bool hasLoggerBle = false;
 
@@ -4637,6 +4638,18 @@ class BluetoothManager {
               c.uuid ==
               Guid(
                   'ae995fcd-2c7a-4675-84f8-332caf784e9f')); //Ota comandos (Solo notify)
+          break;
+        case '027136_IOT':
+          // Riego 10 zonas: IODEVICE (MessagePack), vars (texto), ROUTINE
+          // (MessagePack) y OTA. El pliego no aclara en qué servicio cae cada
+          // una, así que se buscan en todos los servicios.
+          final chars = services.expand((s) => s.characteristics).toList();
+          BluetoothCharacteristic find(String uuid) =>
+              chars.firstWhere((c) => c.uuid == Guid(uuid));
+          ioUuid = find('03b1c5d9-534a-4980-aed3-f59615205216');
+          varsUuid = find('52a2f121-a8e3-468c-a5de-45dca9a2a207');
+          routineUuid = find('a4c7e921-3b65-4f18-9d02-71b6c8e50314');
+          otaUuid = find('ae995fcd-2c7a-4675-84f8-332caf784e9f');
           break;
       }
 

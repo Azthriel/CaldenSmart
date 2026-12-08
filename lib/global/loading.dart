@@ -5,6 +5,7 @@ import 'package:geolocator/geolocator.dart';
 import '../aws/dynamo/dynamo.dart';
 import '../aws/mqtt/mqtt.dart';
 import '../master.dart';
+import '../devices/riego027136.dart';
 import 'package:caldensmart/logger.dart';
 
 class LoadingPage extends StatefulWidget {
@@ -73,6 +74,9 @@ class LoadState extends State<LoadingPage> {
             break;
           case '027345_IOT':
             navigatorKey.currentState?.pushReplacementNamed('/termotanque');
+            break;
+          case '027136_IOT':
+            navigatorKey.currentState?.pushReplacementNamed('/riego027136');
             break;
         }
       } else {
@@ -492,6 +496,36 @@ class LoadState extends State<LoadingPage> {
           alertMaxTemp = partes[5];
           alertMinTemp = partes[6];
           termometroInitialized = partes[8] == '1';
+
+        case '027136_IOT':
+          await r136Precharge(pc, sn);
+
+          owner = globalDATA['$pc/$sn']!['owner'] ?? '';
+          printLog.i('Owner actual: $owner');
+          adminDevices =
+              (globalDATA['$pc/$sn']?['secondary_admin'] as List<dynamic>?)
+                      ?.cast<String>() ??
+                  [];
+          printLog.i('Administradores: $adminDevices');
+
+          if (owner != '') {
+            if (owner == currentUserEmail) {
+              deviceOwner = true;
+            } else {
+              deviceOwner = false;
+              secondaryAdmin = adminDevices.contains(currentUserEmail);
+            }
+          } else {
+            deviceOwner = true;
+          }
+
+          if (payAT) {
+            activatedAT = globalDATA['$pc/$sn']?['AT'] ?? false;
+            tenant = globalDATA['$pc/$sn']?['tenant'] == currentUserEmail;
+          } else {
+            activatedAT = false;
+            tenant = false;
+          }
 
         default:
           printLog.i('Dispositivo no reconocido');

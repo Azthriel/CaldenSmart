@@ -11,6 +11,7 @@ import '../aws/dynamo/dynamo.dart';
 import 'package:caldensmart/logger.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:caldensmart/secret.dart';
+import 'package:caldensmart/devices/riego027136.dart';
 
 class WifiPage extends ConsumerStatefulWidget {
   const WifiPage({super.key});
@@ -5036,6 +5037,25 @@ class WifiPageState extends ConsumerState<WifiPage>
                   ],
                 ),
               ),
+            ),
+          );
+        case '027136_IOT':
+          return RepaintBoundary(
+            key: ValueKey(deviceName),
+            child: R136HomeCard(
+              deviceName: deviceName,
+              index: index,
+              deviceDATA: deviceDATA,
+              online: online,
+              owner: owner,
+              isRestrictedAdmin: isRestrictedAdmin,
+              networkUnstable: networkUnstable,
+              cardColor: cardColor,
+              cardMargin: cardMargin,
+              cardElevation: cardElevation,
+              cardShape: cardShape,
+              notOwnerWarning: _buildNotOwnerWarning(),
+              onDelete: () => _confirmDelete(deviceName, productCode),
             ),
           );
         default:
