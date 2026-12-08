@@ -1701,7 +1701,7 @@ class WifiPageState extends ConsumerState<WifiPage>
                     ),
                   );
                 },
-                onReorderItem: (int oldIndex, int newIndex) async {
+                onReorder: (int oldIndex, int newIndex) async {
                   if (newIndex > oldIndex) newIndex -= 1;
 
                   setState(() {
@@ -5291,7 +5291,7 @@ class WifiPageState extends ConsumerState<WifiPage>
       },
       itemCount: deviceList.length,
       footer: const SizedBox(height: 120),
-      onReorderItem: (int oldIndex, int newIndex) {
+      onReorder: (int oldIndex, int newIndex) {
         if (newIndex > oldIndex) newIndex -= 1;
 
         setState(() {

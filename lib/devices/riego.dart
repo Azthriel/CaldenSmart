@@ -3105,7 +3105,7 @@ class RiegoPageState extends ConsumerState<RiegoPage> {
                                 ),
                               );
                             },
-                            onReorderItem: (oldIndex, newIndex) {
+                            onReorder: (oldIndex, newIndex) {
                               setState(() {
                                 if (newIndex > oldIndex) {
                                   newIndex -= 1;
